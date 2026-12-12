@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace ArraysLab
@@ -5,9 +6,12 @@ namespace ArraysLab
     /// <summary>Поиск и подсчёт элементов.</summary>
     public static class Searches
     {
-        /// <summary>Min и max в неотсортированном массиве за один проход.</summary>
+        /// <summary>Min и max в неотсортированном массиве за один проход. Массив должен быть непустым.</summary>
         public static (int Min, int Max) MinMaxLinear(int[] arr)
         {
+            if (arr.Length == 0)
+                throw new ArgumentException("Массив не должен быть пустым.", nameof(arr));
+
             int min = arr[0], max = arr[0];
             for (int i = 1; i < arr.Length; i++)
             {
@@ -17,9 +21,14 @@ namespace ArraysLab
             return (min, max);
         }
 
-        /// <summary>Min и max в отсортированном массиве: первый и последний элементы, O(1).</summary>
-        public static (int Min, int Max) MinMaxSorted(int[] sorted) =>
-            (sorted[0], sorted[sorted.Length - 1]);
+        /// <summary>Min и max в отсортированном массиве: первый и последний элементы, O(1). Массив должен быть непустым.</summary>
+        public static (int Min, int Max) MinMaxSorted(int[] sorted)
+        {
+            if (sorted.Length == 0)
+                throw new ArgumentException("Массив не должен быть пустым.", nameof(sorted));
+
+            return (sorted[0], sorted[sorted.Length - 1]);
+        }
 
         /// <summary>Все индексы элементов, равных value (линейный проход).</summary>
         public static List<int> IndicesOfLinear(int[] arr, int value)
