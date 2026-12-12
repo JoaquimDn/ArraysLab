@@ -19,7 +19,7 @@ namespace ArraysLab
             while (true)
             {
                 PrintMenu();
-                int choice = InputHelper.ReadInt("Выберите пункт: ", 0, 11);
+                int choice = InputHelper.ReadInt("Выберите пункт: ", 0, 12);
                 Console.WriteLine();
 
                 switch (choice)
@@ -72,6 +72,9 @@ namespace ArraysLab
                     case 11:
                         IndividualTask.Run(array);
                         break;
+                    case 12:
+                        SelfTests.Run();
+                        break;
                 }
             }
         }
@@ -91,6 +94,7 @@ namespace ArraysLab
             Console.WriteLine(" 9. Бинарный и линейный поиск");
             Console.WriteLine("10. Обмен элементов по индексам");
             Console.WriteLine("11. Индивидуальное задание (инверсия массива)");
+            Console.WriteLine("12. Самопроверка алгоритмов (тесты)");
             Console.WriteLine(" 0. Выход");
         }
 
@@ -118,7 +122,8 @@ namespace ArraysLab
             // Исходный массив не изменяется: при повторном запуске пункта все сортировки снова получают его копии.
             Console.WriteLine($"Исходный массив отсортирован: {(ArrayUtils.IsSorted(array) ? "да" : "нет")}.");
             Console.WriteLine($"Каждая сортировка выполняется {SortRuns} раз на копиях исходного массива;");
-            Console.WriteLine("время — среднее на один прогон.\n");
+            Console.WriteLine("время — среднее на один прогон. Все сортировки получают одинаковые данные;");
+            Console.WriteLine("чтобы сравнить их на другом случайном массиве, создайте его в пункте 1.\n");
             Console.WriteLine($"{"Сортировка",-24}| {"Время, мкс",12} | Проверка");
             Console.WriteLine(new string('-', 50));
 
@@ -139,6 +144,9 @@ namespace ArraysLab
         /// <summary>
         /// Копии готовятся заранее, чтобы время копирования не попало в замер
         /// и каждая сортировка получала неотсортированные данные.
+        /// Все прогоны идут на копиях одного и того же массива: так пять сортировок
+        /// сравниваются на одинаковых данных. Влияние самих данных видно,
+        /// если повторить замер на новом случайном массиве (пункт 1).
         /// </summary>
         private static double MeasureSort(int[] source, Action<int[]> sort, out int[] lastResult)
         {
@@ -170,6 +178,8 @@ namespace ArraysLab
             Console.WriteLine($"Неотсортированный: min = {minU}, max = {maxU}, время {usUnsorted:F4} мкс (проход O(n))");
             Console.WriteLine($"Отсортированный:   min = {minS}, max = {maxS}, время {usSorted:F4} мкс (первый/последний, O(1))");
             Console.WriteLine($"(Среднее по {ShortOpIterations:N0} повторам.)");
+            Console.WriteLine("Время сортировки в замер не входит: для разового поиска быстрее один проход O(n),");
+            Console.WriteLine("сортировка O(n log n) окупается только при многократных запросах.");
         }
 
         // ---------- Пункт 4: среднее min/max ----------
