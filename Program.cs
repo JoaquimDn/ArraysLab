@@ -250,9 +250,10 @@ namespace ArraysLab
 
             Console.WriteLine($"До:    [{i}] = {array[i]}, [{j}] = {array[j]}");
 
-            // Чётное число обменов возвращает массив в исходное состояние,
-            // поэтому после замера делаем ещё один настоящий обмен.
-            double us = Timer.MeasureAverage(() => ArrayUtils.Swap(array, i, j), ShortOpIterations - 1);
+            // Замер выполняется на копии, поэтому число повторов не влияет на исходный массив;
+            // затем выполняется один настоящий обмен.
+            int[] work = ArrayUtils.Copy(array);
+            double us = Timer.MeasureAverage(() => ArrayUtils.Swap(work, i, j), ShortOpIterations);
             ArrayUtils.Swap(array, i, j);
 
             Console.WriteLine($"После: [{i}] = {array[i]}, [{j}] = {array[j]}");
