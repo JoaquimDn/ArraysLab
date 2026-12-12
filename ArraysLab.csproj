@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>ArraysLab</RootNamespace>
+    <!-- Сразу компилировать оптимизированный код: иначе первые прогоны
+         замеряют неоптимизированную версию (tier 0) и искажают время. -->
+    <TieredCompilation>false</TieredCompilation>
+    <!-- Запуск и на более новых версиях .NET, если 8.0 не установлен -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+
+</Project>
